@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Dome Digital – online admin for Parys guesthouses</title>
+<meta name="claude:search" content="One-page website for Dome Digital, a Parys-based service that runs the online side of guesthouses: social posts, Google and Facebook listings, guest enquiries and review replies, on month-to-month plans. Shows three packages and how to get started. Calm teal and granite look with a ring motif inspired by the Vredefort Dome crater.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;700&family=Instrument+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#E8EDEE; --surface:#F7F9F9; --ink:#0F2A33; --muted:#4A6269; --river:#1D6B75; --sun:#E9A93A; --line:#C3CFD2; --on-river:#FFFFFF;
+  box-sizing:border-box; padding-top:env(safe-area-inset-top,0px); padding-bottom:env(safe-area-inset-bottom,0px);
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0C1D23;--surface:#12292F;--ink:#E6EEF0;--muted:#9DB3B9;--river:#5BB4BF;--sun:#F0B94F;--line:#264149;--on-river:#08181D;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#0C1D23;--surface:#12292F;--ink:#E6EEF0;--muted:#9DB3B9;--river:#5BB4BF;--sun:#F0B94F;--line:#264149;--on-river:#08181D;color-scheme:dark}
+html{scroll-padding-top:env(safe-area-inset-top,0px);scroll-behavior:smooth}
+*,*::before,*::after{box-sizing:inherit}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 1.0625rem/1.6 "Instrument Sans",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+h1,h2,h3{font-family:"Bricolage Grotesque","Instrument Sans",system-ui,sans-serif;line-height:1.1;margin:0;letter-spacing:-.01em}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--sun);outline-offset:3px}
+.wrap{max-width:68rem;margin:0 auto;padding:0 1.25rem}
+.hero{position:relative;overflow:hidden;padding:4.5rem 0 5rem}
+.rings{position:absolute;right:-14rem;top:50%;width:46rem;height:46rem;transform:translateY(-50%);color:var(--river);opacity:.55;pointer-events:none}
+.rings circle{fill:none;stroke:currentColor;stroke-width:1.5}
+.rings circle:nth-child(n+4){opacity:.55}
+.hero .wrap{position:relative}
+.brand{font:700 1.15rem "Bricolage Grotesque",sans-serif;display:flex;align-items:center;gap:.6rem;margin-bottom:4rem}
+.brand i{width:1.1rem;height:1.1rem;border-radius:50%;border:3px solid var(--river);box-shadow:0 0 0 3px var(--bg),0 0 0 5px var(--river);display:inline-block}
+h1{font-size:clamp(2.4rem,6.5vw,4.6rem);max-width:15ch}
+.lead{font-size:1.25rem;max-width:34rem;color:var(--muted);margin:1.5rem 0 2rem}
+.btns{display:flex;flex-wrap:wrap;gap:.75rem}
+.btn{display:inline-block;padding:.85rem 1.4rem;border-radius:.4rem;font-weight:600;text-decoration:none;border:2px solid var(--river)}
+.btn.main{background:var(--river);color:var(--on-river)}
+.btn.alt{color:var(--ink)}
+.btn:hover{border-color:var(--sun)}
+section{padding:4rem 0;border-top:1px solid var(--line)}
+h2{font-size:clamp(1.7rem,4vw,2.4rem);margin-bottom:2rem;max-width:22ch}
+.do{display:grid;grid-template-columns:1fr;gap:0;margin:0;max-width:46rem}
+.do dt{font:600 1.2rem "Bricolage Grotesque",sans-serif;padding-top:1.25rem;border-top:1px solid var(--line)}
+.do dd{margin:.35rem 0 1.25rem;color:var(--muted)}
+.tiers{display:grid;gap:1.25rem;grid-template-columns:repeat(auto-fit,minmax(15.5rem,1fr))}
+.tier{background:var(--surface);border:1px solid var(--line);border-radius:.6rem;padding:1.6rem}
+.tier.pick{border:2px solid var(--river)}
+.tier h3{font-size:1.4rem}
+.price{font:700 2rem "Bricolage Grotesque",sans-serif;margin:.6rem 0 1rem}
+.price small{font:400 .95rem "Instrument Sans",sans-serif;color:var(--muted)}
+.tier ul{margin:0;padding-left:1.1rem;color:var(--muted)}
+.tier li{margin:.35rem 0}
+.note{color:var(--muted);margin-top:1.5rem;max-width:44rem}
+.steps{list-style:none;margin:0;padding:0;max-width:44rem;counter-reset:s}
+.steps li{counter-increment:s;display:grid;grid-template-columns:2.4rem 1fr;gap:.8rem;padding:1rem 0;border-top:1px solid var(--line)}
+.steps li::before{content:counter(s);font:700 1.3rem "Bricolage Grotesque",sans-serif;color:var(--river)}
+.steps b{display:block}
+.steps span{color:var(--muted)}
+.contact{background:var(--river);color:var(--on-river);border-top:none}
+.contact h2{max-width:20ch}
+.contact .btn{border-color:var(--on-river);color:var(--on-river)}
+.contact .btn.main{background:var(--on-river);color:var(--river)}
+.contact p{max-width:36rem}
+footer{padding:2rem 0;color:var(--muted);font-size:.95rem}
+@media (min-width:48rem){.do{grid-template-columns:1fr 1fr;column-gap:2.5rem}}
+@media (prefers-reduced-motion:no-preference){.rings{animation:settle 1.6s ease-out both}@keyframes settle{from{opacity:0;transform:translateY(-50%) scale(.9)}to{opacity:.55;transform:translateY(-50%) scale(1)}}}
+@media (max-width:40rem){.rings{right:-22rem;opacity:.35}.hero{padding-top:2.5rem}.brand{margin-bottom:2.5rem}}
+</style>
+</head>
+<body>
+<header class="hero">
+  <svg class="rings" viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="48"/><circle cx="50" cy="50" r="38"/><circle cx="50" cy="50" r="28"/><circle cx="50" cy="50" r="19"/><circle cx="50" cy="50" r="11"/><circle cx="50" cy="50" r="4"/></svg>
+  <div class="wrap">
+    <div class="brand"><i aria-hidden="true"></i>Dome Digital</div>
+    <h1>We run the online side of your guesthouse.</h1>
+    <p class="lead">Social posts, Google and Facebook listings, guest enquiries and review replies, handled for Parys guesthouse owners. Month to month, no contract.</p>
+    <div class="btns">
+      <a class="btn main" href="#contact">Get a free review of your pages</a>
+      <a class="btn alt" href="#plans">See the plans</a>
+    </div>
+  </div>
+</header>
+
+<main>
+<section id="what">
+  <div class="wrap">
+    <h2>What we take off your plate</h2>
+    <dl class="do">
+      <dt>Posts and photos</dt>
+      <dd>Regular Facebook and Instagram posts with captions, built around your rooms, your garden and what’s on in Parys.</dd>
+      <dt>Google and Facebook listings</dt>
+      <dd>Photos, opening details, phone numbers and updates kept current, so guests find the right place.</dd>
+      <dt>Guest enquiries</dt>
+      <dd>Quick replies and follow-ups to messages and booking questions, so enquiries turn into stays.</dd>
+      <dt>Reviews</dt>
+      <dd>Polite, personal replies to guest reviews, written for your approval.</dd>
+    </dl>
+  </div>
+</section>
+
+<section id="plans">
+  <div class="wrap">
+    <h2>Three plans, month to month</h2>
+    <div class="tiers">
+      <div class="tier">
+        <h3>Starter</h3>
+        <div class="price">R1,500 <small>/ month</small></div>
+        <ul><li>8 posts a month</li><li>Google profile updates</li><li>Review replies</li></ul>
+      </div>
+      <div class="tier pick">
+        <h3>Growth</h3>
+        <div class="price">R2,900 <small>/ month</small></div>
+        <ul><li>12 posts a month</li><li>Enquiry and inbox follow-up on weekdays</li><li>Google profile and review replies</li><li>Monthly photo visit at your property</li></ul>
+      </div>
+      <div class="tier">
+        <h3>Premium</h3>
+        <div class="price">R4,500 <small>/ month</small></div>
+        <ul><li>Everything in Growth</li><li>Short videos</li><li>Enquiry follow-up seven days a week</li><li>Monthly report on enquiries and bookings</li></ul>
+      </div>
+    </div>
+    <p class="note">Advertising spend, if you want ads, is paid separately. You can stop at any time with notice, and your accounts always stay in your name.</p>
+  </div>
+</section>
+
+<section id="start">
+  <div class="wrap">
+    <h2>How we start</h2>
+    <ol class="steps">
+      <li><div><b>A free review</b><span>We look at your Google and Facebook pages and send you three easy improvements. Yours to keep.</span></div></li>
+      <li><div><b>A first month</b><span>We agree a plan and start with the basics: your listing, your photos and a posting rhythm.</span></div></li>
+      <li><div><b>Month to month</b><span>You approve the work, and we keep going for as long as it helps.</span></div></li>
+    </ol>
+  </div>
+</section>
+
+<section id="contact" class="contact">
+  <div class="wrap">
+    <h2>Say hello</h2>
+    <p>Dome Digital is run by Faith Mlambo in Parys. Message us on WhatsApp or by email for a free review of your online pages.</p>
+    <div class="btns">
+      <a class="btn main" href="https://wa.me/27605611102">WhatsApp: 060 561 1102</a>
+      <a class="btn" href="mailto:domedigitalparys@gmail.com">domedigitalparys@gmail.com</a>
+    </div>
+  </div>
+</section>
+</main>
+<footer><div class="wrap">© Dome Digital, Parys, Free State</div></footer>
+</body>
+</html>
